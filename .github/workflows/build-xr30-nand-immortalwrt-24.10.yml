@@ -52,6 +52,7 @@ jobs:
       - name: Cache OpenWrt downloads
         uses: actions/cache@v4
         with:
+          save-always: true
           path: dl
           key: ubuntu-22.04-openwrt-dl-v2-${{ steps.build-date.outputs.value }}-${{ github.sha }}
           restore-keys: |
@@ -60,6 +61,7 @@ jobs:
       - name: Cache cross toolchain
         uses: actions/cache@v4
         with:
+          save-always: true
           path: |
             staging_dir/toolchain-*
             build_dir/toolchain-*
@@ -68,6 +70,7 @@ jobs:
       - name: Cache ccache
         uses: actions/cache@v4
         with:
+          save-always: true
           path: .ccache
           key: ubuntu-22.04-openwrt-ccache-aarch64-${{ hashFiles('configs/xr30-nand-immortalwrt-24.10.config') }}-${{ github.sha }}
           restore-keys: |
@@ -188,7 +191,9 @@ jobs:
 
       - name: Compile firmware
         run: |
-          if ! make -j"$(nproc)"; then
+          # Keep parallelism conservative on hosted runners; a failed runner
+          # during long OpenWrt builds can look like a lost network connection.
+          if ! make -j2; then
             echo "Parallel build failed; retrying with verbose single-thread output."
             make -j1 V=s
           fi
