@@ -197,7 +197,7 @@ jobs:
         run: |
           target=bin/targets/mediatek/filogic
           shopt -s nullglob
-          images=("$target"/*cmcc_xr30-nand*sysupgrade.bin)
+          images=("$target"/*cmcc_xr30-nand*sysupgrade.itb)
           test "${#images[@]}" -eq 1
           test -s "${images[0]}"
           manifests=("$target"/*cmcc_xr30-nand*.manifest)
@@ -249,6 +249,7 @@ jobs:
 
             if [ "$extension" != "$file_name" ]; then
             case "$file_name" in
+              *sysupgrade.itb) file_kind='sysupgrade.itb' ;;
               *sysupgrade.bin) file_kind='sysupgrade.bin' ;;
               *factory.bin) file_kind='factory.bin' ;;
               *) file_kind="${file_name##*-}" ;;
@@ -283,6 +284,7 @@ jobs:
           tag_name: xr30-nand-${{ steps.build-date.outputs.value }}-immortalwrt-24-10-${{ github.run_number }}
           name: XR30 NAND ${{ steps.build-date.outputs.value }} immortalwrt-24.10 (run ${{ github.run_number }})
           body: |
-            XR30 NAND firmware (U-Boot mod), built from ImmortalWrt 24.10 recipe `${{ github.sha }}`.
+            XR30 NAND FIT firmware for the updated U-Boot layout, built from
+            ImmortalWrt 24.10 recipe `${{ github.sha }}`.
             Verify SHA256SUMS before flashing.
           files: output/*
