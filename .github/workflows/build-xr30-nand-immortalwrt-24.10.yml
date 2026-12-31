@@ -191,9 +191,7 @@ jobs:
 
       - name: Compile firmware
         run: |
-          # Keep parallelism conservative on hosted runners; a failed runner
-          # during long OpenWrt builds can look like a lost network connection.
-          if ! make -j2; then
+          if ! make -j4; then
             echo "Parallel build failed; retrying with verbose single-thread output."
             make -j1 V=s
           fi
