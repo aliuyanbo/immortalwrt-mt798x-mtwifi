@@ -12,10 +12,6 @@
 	};
 };
 
-&chosen {
-	bootargs-override = "root=/dev/fit0 rootwait";
-};
-
 &gmac0 {
 	nvmem-cells = <&macaddr_factory_2a>;
 	nvmem-cell-names = "mac-address";
